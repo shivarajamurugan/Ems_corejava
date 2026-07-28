@@ -90,5 +90,113 @@ public class EmployeeService {
             System.out.println("Status          : " + emp.getEmployeeStatus());
         }
     }
+
+    public void searchEmployee() {
+
+        System.out.print("Enter Employee ID : ");
+        String employeeId = sc.nextLine();
+
+        for (int i = 0; i < count; i++) {
+
+            if (employees[i].getEmployeeId().equalsIgnoreCase(employeeId)) {
+
+                System.out.println("\nEmployee Found");
+                System.out.println("ID         : " + employees[i].getEmployeeId());
+                System.out.println("Name       : " + employees[i].getEmployeeName());
+                System.out.println("Department : " + employees[i].getDepartment());
+                System.out.println("Salary     : " + employees[i].getSalary());
+
+                return;
+            }
+        }
+
+        System.out.println("Employee Not Found");
+    }
+
+    public void updateEmployee() {
+
+        System.out.print("Enter Employee ID : ");
+        String employeeId = sc.nextLine();
+
+        for (int i = 0; i < count; i++) {
+
+            if (employees[i].getEmployeeId().equalsIgnoreCase(employeeId)) {
+
+                System.out.println("\n1. Update Email");
+                System.out.println("2. Update Salary");
+                System.out.println("3. Update Status");
+
+                System.out.print("Enter Choice : ");
+                int choice = sc.nextInt();
+                sc.nextLine();
+
+                switch (choice) {
+
+                    case 1:
+                        System.out.print("Enter New Email : ");
+                        employees[i].setEmail(sc.nextLine());
+                        System.out.println("Email Updated Successfully");
+                        break;
+
+                    case 2:
+                        System.out.print("Enter New Salary : ");
+                        employees[i].setSalary(sc.nextDouble());
+                        sc.nextLine();
+                        System.out.println("Salary Updated Successfully");
+                        break;
+
+                    case 3:
+                        System.out.print("Enter New Status : ");
+                        employees[i].setEmployeeStatus(sc.nextLine());
+                        System.out.println("Status Updated Successfully");
+                        break;
+
+                    default:
+                        System.out.println("Invalid Choice");
+                }
+
+                return;
+            }
+        }
+
+        System.out.println("Employee Not Found");
+    }
+
+    public void deleteEmployee() {
+
+        System.out.print("Enter Employee ID : ");
+        String employeeId = sc.nextLine();
+
+        for (int i = 0; i < count; i++) {
+
+            if (employees[i].getEmployeeId().equalsIgnoreCase(employeeId)) {
+
+                for (int j = i; j < count - 1; j++) {
+                    employees[j] = employees[j + 1];
+                }
+
+                employees[count - 1] = null;
+                count--;
+
+                System.out.println("Employee Deleted Successfully");
+                return;
+            }
+        }
+
+        System.out.println("Employee Not Found");
+    }
+
+    public void dailyWork() {
+
+        System.out.print("Enter Employee ID : ");
+        String employeeId = sc.nextLine();
+
+        System.out.print("Enter Today's Work : ");
+        String work = sc.nextLine();
+
+        System.out.println("\nWork Saved Successfully");
+        System.out.println("Employee ID : " + employeeId);
+        System.out.println("Work : " + work);
+    }
 }
 

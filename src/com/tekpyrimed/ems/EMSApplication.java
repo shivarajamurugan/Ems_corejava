@@ -1,6 +1,7 @@
 package com.tekpyrimed.ems;
 
 import com.tekpyrimed.ems.model.User;
+import com.tekpyrimed.ems.service.EmployeeService;
 import com.tekpyrimed.ems.service.LoginService;
 import com.tekpyrimed.ems.service.RegisterService;
 import com.tekpyrimed.ems.util.WelcomeScreen;
@@ -24,6 +25,8 @@ public class EMSApplication {
         LoginService loginService =
                 new LoginService(users, countRef);
 
+        EmployeeService employeeService =
+                new EmployeeService();
         while (true) {
 
             System.out.println("\n===== EMS =====");
@@ -48,7 +51,7 @@ public class EMSApplication {
 
                         System.out.println("\nLogin Successful");
 
-                        showDashboard(sc);
+                        showDashboard(sc, employeeService);
 
                     } else {
 
@@ -70,7 +73,9 @@ public class EMSApplication {
         }
     }
 
-    public static void showDashboard(Scanner sc) {
+    public static void showDashboard(
+            Scanner sc,
+            EmployeeService employeeService) {
 
         while (true) {
 
@@ -89,7 +94,7 @@ public class EMSApplication {
             switch (choice) {
 
                 case 1:
-                    showEmployeeManagement(sc);
+                    showEmployeeManagement(sc, employeeService);
                     break;
 
                 case 2:
@@ -106,7 +111,9 @@ public class EMSApplication {
         }
     }
 
-    public static void showEmployeeManagement(Scanner sc) {
+    public static void showEmployeeManagement(
+            Scanner sc,
+            EmployeeService employeeService) {
 
         while (true) {
 
@@ -114,11 +121,12 @@ public class EMSApplication {
             System.out.println("      EMPLOYEE MANAGEMENT");
             System.out.println("=================================");
             System.out.println("1. Employee Registration");
-            System.out.println("2. Search Employee");
-            System.out.println("3. Update Employee");
-            System.out.println("4. Delete Employee");
-            System.out.println("5. Daily Work");
-            System.out.println("6. Back");
+            System.out.println("2. View Employees");
+            System.out.println("3. Search Employee");
+            System.out.println("4. Update Employee");
+            System.out.println("5. Delete Employee");
+            System.out.println("6. Daily Work");
+            System.out.println("7. Back");
 
             System.out.print("Enter Choice : ");
 
@@ -128,26 +136,30 @@ public class EMSApplication {
             switch (choice) {
 
                 case 1:
-                    System.out.println("Employee Registration Module");
+                    employeeService.registerEmployee();
                     break;
 
                 case 2:
-                    System.out.println("Search Employee Module");
+                    employeeService.viewEmployees();
                     break;
 
                 case 3:
-                    System.out.println("Update Employee Module");
+                    employeeService.searchEmployee();
                     break;
 
                 case 4:
-                    System.out.println("Delete Employee Module");
+                    employeeService.updateEmployee();
                     break;
 
                 case 5:
-                    System.out.println("Daily Work Module");
+                    employeeService.deleteEmployee();
                     break;
 
                 case 6:
+                    employeeService.dailyWork();
+                    break;
+
+                case 7:
                     return;
 
                 default:
