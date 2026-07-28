@@ -27,6 +27,7 @@ public class EMSApplication {
 
         EmployeeService employeeService =
                 new EmployeeService();
+
         while (true) {
 
             System.out.println("\n===== EMS =====");
@@ -61,13 +62,10 @@ public class EMSApplication {
                     break;
 
                 case 3:
-
                     System.out.println("Application Closed");
                     System.exit(0);
-                    break;
 
                 default:
-
                     System.out.println("Invalid Choice");
             }
         }
@@ -79,9 +77,7 @@ public class EMSApplication {
 
         while (true) {
 
-            System.out.println("\n=================================");
-            System.out.println("           DASHBOARD");
-            System.out.println("=================================");
+            System.out.println("\n========== DASHBOARD ==========");
             System.out.println("1. Employee Management");
             System.out.println("2. Reports");
             System.out.println("3. Logout");
@@ -117,9 +113,7 @@ public class EMSApplication {
 
         while (true) {
 
-            System.out.println("\n=================================");
-            System.out.println("      EMPLOYEE MANAGEMENT");
-            System.out.println("=================================");
+            System.out.println("\n===== EMPLOYEE MANAGEMENT =====");
             System.out.println("1. Employee Registration");
             System.out.println("2. View Employees");
             System.out.println("3. Search Employee");
@@ -172,14 +166,10 @@ public class EMSApplication {
 
         while (true) {
 
-            System.out.println("\n=================================");
-            System.out.println("            REPORTS");
-            System.out.println("=================================");
+            System.out.println("\n===== REPORTS =====");
             System.out.println("1. Total Employees");
             System.out.println("2. Active Employees");
-            System.out.println("3. Department Wise Report");
-            System.out.println("4. Salary Report");
-            System.out.println("5. Back");
+            System.out.println("3. Back");
 
             System.out.print("Enter Choice : ");
 
@@ -197,14 +187,6 @@ public class EMSApplication {
                     break;
 
                 case 3:
-                    System.out.println("Department Wise Report");
-                    break;
-
-                case 4:
-                    System.out.println("Salary Report");
-                    break;
-
-                case 5:
                     return;
 
                 default:

@@ -1,6 +1,7 @@
 package com.tekpyrimed.ems.service;
 
 import com.tekpyrimed.ems.model.Employee;
+import com.tekpyrimed.ems.util.ValidationUtil;
 
 import java.util.Scanner;
 
@@ -20,15 +21,30 @@ public class EmployeeService {
         System.out.print("Employee Name : ");
         String employeeName = sc.nextLine();
 
+        if (!ValidationUtil.isValidName(employeeName)) {
+            System.out.println("Invalid Employee Name");
+            return;
+        }
+
         System.out.print("Age : ");
         int age = sc.nextInt();
         sc.nextLine();
+
+        if (!ValidationUtil.isValidAge(age)) {
+            System.out.println("Age must be between 18 and 60");
+            return;
+        }
 
         System.out.print("Gender : ");
         String gender = sc.nextLine();
 
         System.out.print("Email : ");
         String email = sc.nextLine();
+
+        if (!ValidationUtil.isValidEmail(email)) {
+            System.out.println("Invalid Email");
+            return;
+        }
 
         System.out.print("Department : ");
         String department = sc.nextLine();
@@ -39,6 +55,11 @@ public class EmployeeService {
         System.out.print("Salary : ");
         double salary = sc.nextDouble();
         sc.nextLine();
+
+        if (!ValidationUtil.isValidSalary(salary)) {
+            System.out.println("Salary must be greater than 0");
+            return;
+        }
 
         System.out.print("Joining Date : ");
         String joiningDate = sc.nextLine();
@@ -66,7 +87,7 @@ public class EmployeeService {
 
     public void viewEmployees() {
 
-        System.out.println("\n===== EMPLOYEE LIST =====");
+        System.out.println("\n========== EMPLOYEE LIST ==========");
 
         if (count == 0) {
             System.out.println("No Employees Found");
@@ -77,34 +98,33 @@ public class EmployeeService {
 
             Employee emp = employees[i];
 
-            System.out.println("--------------------------------");
-            System.out.println("Employee ID     : " + emp.getEmployeeId());
-            System.out.println("Employee Name   : " + emp.getEmployeeName());
-            System.out.println("Age             : " + emp.getAge());
-            System.out.println("Gender          : " + emp.getGender());
-            System.out.println("Email           : " + emp.getEmail());
-            System.out.println("Department      : " + emp.getDepartment());
-            System.out.println("Employee Type   : " + emp.getEmployeeType());
-            System.out.println("Salary          : " + emp.getSalary());
-            System.out.println("Joining Date    : " + emp.getJoiningDate());
-            System.out.println("Status          : " + emp.getEmployeeStatus());
+            System.out.println("\n-----------------------------------");
+            System.out.println("Employee ID    : " + emp.getEmployeeId());
+            System.out.println("Name           : " + emp.getEmployeeName());
+            System.out.println("Age            : " + emp.getAge());
+            System.out.println("Gender         : " + emp.getGender());
+            System.out.println("Email          : " + emp.getEmail());
+            System.out.println("Department     : " + emp.getDepartment());
+            System.out.println("Type           : " + emp.getEmployeeType());
+            System.out.println("Salary         : " + emp.getSalary());
+            System.out.println("Joining Date   : " + emp.getJoiningDate());
+            System.out.println("Status         : " + emp.getEmployeeStatus());
+            System.out.println("-----------------------------------");
         }
     }
 
     public void searchEmployee() {
 
         System.out.print("Enter Employee ID : ");
-        String employeeId = sc.nextLine();
+        String id = sc.nextLine();
 
         for (int i = 0; i < count; i++) {
 
-            if (employees[i].getEmployeeId().equalsIgnoreCase(employeeId)) {
+            if (employees[i].getEmployeeId().equalsIgnoreCase(id)) {
 
-                System.out.println("\nEmployee Found");
-                System.out.println("ID         : " + employees[i].getEmployeeId());
-                System.out.println("Name       : " + employees[i].getEmployeeName());
-                System.out.println("Department : " + employees[i].getDepartment());
-                System.out.println("Salary     : " + employees[i].getSalary());
+                System.out.println("Employee Found");
+                System.out.println("Name : " +
+                        employees[i].getEmployeeName());
 
                 return;
             }
