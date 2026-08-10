@@ -1,28 +1,47 @@
 package com.tekpyrimed.ems.model;
 
 public class Employee {
+
     private String employeeId;
     private String employeeName;
     private int age;
     private String gender;
     private String email;
-    private String department;
-    private String employeeType;
+    private String mobileNumber;
+
+    private Department department;
+    private EmployeeType employeeType;
+    private EmployeeStatus employeeStatus;
+
     private double salary;
     private String joiningDate;
-    private String employeeStatus;
 
-    public Employee(String employeeId, String employeeName, int age, String gender, String email, String department, String employeeType, double salary, String joiningDate, String employeeStatus) {
+    public Employee() {
+    }
+
+    public Employee(String employeeId,
+                    String employeeName,
+                    int age,
+                    String gender,
+                    String email,
+                    String mobileNumber,
+                    Department department,
+                    EmployeeType employeeType,
+                    EmployeeStatus employeeStatus,
+                    double salary,
+                    String joiningDate) {
+
         this.employeeId = employeeId;
         this.employeeName = employeeName;
         this.age = age;
         this.gender = gender;
         this.email = email;
+        this.mobileNumber = mobileNumber;
         this.department = department;
         this.employeeType = employeeType;
+        this.employeeStatus = employeeStatus;
         this.salary = salary;
         this.joiningDate = joiningDate;
-        this.employeeStatus = employeeStatus;
     }
 
     public String getEmployeeId() {
@@ -65,20 +84,36 @@ public class Employee {
         this.email = email;
     }
 
-    public String getDepartment() {
+    public String getMobileNumber() {
+        return mobileNumber;
+    }
+
+    public void setMobileNumber(String mobileNumber) {
+        this.mobileNumber = mobileNumber;
+    }
+
+    public Department getDepartment() {
         return department;
     }
 
-    public void setDepartment(String department) {
+    public void setDepartment(Department department) {
         this.department = department;
     }
 
-    public String getEmployeeType() {
+    public EmployeeType getEmployeeType() {
         return employeeType;
     }
 
-    public void setEmployeeType(String employeeType) {
+    public void setEmployeeType(EmployeeType employeeType) {
         this.employeeType = employeeType;
+    }
+
+    public EmployeeStatus getEmployeeStatus() {
+        return employeeStatus;
+    }
+
+    public void setEmployeeStatus(EmployeeStatus employeeStatus) {
+        this.employeeStatus = employeeStatus;
     }
 
     public double getSalary() {
@@ -97,11 +132,18 @@ public class Employee {
         this.joiningDate = joiningDate;
     }
 
-    public String getEmployeeStatus() {
-        return employeeStatus;
-    }
-
-    public void setEmployeeStatus(String employeeStatus) {
-        this.employeeStatus = employeeStatus;
+    @Override
+    public String toString() {
+        return "\nEmployee ID : " + employeeId +
+                "\nName : " + employeeName +
+                "\nAge : " + age +
+                "\nGender : " + gender +
+                "\nEmail : " + email +
+                "\nMobile : " + mobileNumber +
+                "\nDepartment : " + department +
+                "\nEmployee Type : " + employeeType +
+                "\nSalary : " + salary +
+                "\nJoining Date : " + joiningDate +
+                "\nStatus : " + employeeStatus;
     }
 }
